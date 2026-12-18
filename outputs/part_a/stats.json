@@ -1,0 +1,17 @@
+{
+  "identities": 5749,
+  "images": 13233,
+  "singletons": 4069,
+  "eligible": 1680,
+  "mean": 2.301791615933206,
+  "median": 1,
+  "minimum": 1,
+  "maximum": 530,
+  "top10_share": 0.11002796040202524,
+  "sizes": {
+    "250x250": 13233
+  },
+  "modes": {
+    "RGB": 13233
+  }
+}
