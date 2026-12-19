@@ -4,12 +4,18 @@ __pycache__/
 .mldl/
 
 .ipynb_checkpoints/
-
+*_executed.ipynb
 .env
 
 data/raw/
 data/processed/
-outputs/checkpoints/
+outputs/checkpoints/*
+!outputs/checkpoints/.gitkeep
+!outputs/checkpoints/part_b/
+outputs/checkpoints/part_b/*
+!outputs/checkpoints/part_b/best.pt
+
+outputs/part_a/
 
 .DS_store
 
