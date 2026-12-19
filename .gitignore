@@ -12,3 +12,5 @@ data/processed/
 outputs/checkpoints/
 
 .DS_store
+
+outputs/part_a/
