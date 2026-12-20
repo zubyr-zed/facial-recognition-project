@@ -1,0 +1,5 @@
+{
+  "dim": 128, "margin": 0.2, "identities": 32, "epochs": 16,
+  "steps": 100, "lr": 0.001, "weight_decay": 0.0001,
+  "train_probe": 128, "val_triplets": 256, "amp": true
+}
