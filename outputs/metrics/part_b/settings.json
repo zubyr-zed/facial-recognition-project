@@ -1,0 +1,41 @@
+{
+  "config": {
+    "dim": 128,
+    "margin": 0.2,
+    "identities": 32,
+    "epochs": 16,
+    "steps": 100,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "train_probe": 128,
+    "val_triplets": 256,
+    "amp": true
+  },
+  "seed": 42,
+  "manifest_sha256": "87622716850d2903e0e73a7624116cfb132bcca072a0ab61fe052aa043652d2f",
+  "architecture": "lfw_residual_v1",
+  "parameters": 707432,
+  "torch": "2.14.1+cu130",
+  "device": "cuda",
+  "mixed_precision": true,
+  "preprocessing": {
+    "rgb": true,
+    "side": 112,
+    "resize": "PIL bilinear",
+    "scale": "float / 255",
+    "internal": "2*x-1",
+    "layout": "CHW"
+  },
+  "dim": 128,
+  "normalized": true,
+  "metric": "euclidean",
+  "decision": "distance <= threshold",
+  "mining": "nearest strict semi-hard",
+  "photos_per_identity": 2,
+  "augmentation": "flip p=0.5, gain [0.9,1.1], clamp [0,1]",
+  "optimizer": "AdamW",
+  "schedule": "cosine",
+  "clip_norm": 5.0,
+  "validation_seed": 1000000042,
+  "train_probe_seed": 100000042
+}

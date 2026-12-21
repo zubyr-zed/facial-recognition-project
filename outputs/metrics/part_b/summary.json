@@ -1,0 +1,14 @@
+{
+  "best_epoch": 13,
+  "validation": {
+    "loss": 0.04295787960290909,
+    "auc": 0.9146881103515625,
+    "threshold": 1.0794289112091064,
+    "accuracy": 0.841796875,
+    "mean_ap": 0.8970812559127808,
+    "mean_an": 1.4004007577896118
+  },
+  "baseline_auc": 0.6336822509765625,
+  "improved": true,
+  "reload_checked": true
+}
