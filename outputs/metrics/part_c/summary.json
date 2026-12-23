@@ -1,0 +1,38 @@
+{
+  "verification": {
+    "accuracy": 0.7996031746031746,
+    "auc": 0.8957703451751071,
+    "threshold": 1.0794289112091064,
+    "tp": 189,
+    "tn": 214,
+    "fp": 38,
+    "fn": 63,
+    "far": 0.15079365079365079,
+    "frr": 0.25,
+    "mean_same": 0.8984267174724548,
+    "mean_different": 1.378445728194146
+  },
+  "identification": {
+    "gallery_size": 126,
+    "known_probes": 126,
+    "unknown_probes": 126,
+    "threshold": 0.3893135190010071,
+    "closed_rank1": 0.24603174603174602,
+    "correct_accepted": 0.0,
+    "wrong_accepted": 0.0,
+    "known_rejected": 1.0,
+    "unknown_rejected": 1.0,
+    "unknown_accepted": 0.0
+  },
+  "seed": 42,
+  "epoch": 13,
+  "checkpoint_sha256": "eb49999d1e8b3f37e8bbabf9a343b507f41b06e97e879d75a08b530880144c7a",
+  "manifest_sha256": "87622716850d2903e0e73a7624116cfb132bcca072a0ab61fe052aa043652d2f",
+  "device": "cuda",
+  "torch": "2.16.0+cu132",
+  "batch": 32,
+  "images": 504,
+  "encoding_seconds": 0.6644935379990784,
+  "images_per_second": 758.4723871320763,
+  "protocol": "252 test identities, two photos each, cyclic impostors. First 126 enrolled. One query per identity."
+}
