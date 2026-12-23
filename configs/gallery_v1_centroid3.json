@@ -1,0 +1,58 @@
+{
+  "method": "centroid3",
+  "enrollment_photos": 3,
+  "normalized": true,
+  "dimension": 128,
+  "checkpoint_sha256": "eb49999d1e8b3f37e8bbabf9a343b507f41b06e97e879d75a08b530880144c7a",
+  "manifest_sha256": "87622716850d2903e0e73a7624116cfb132bcca072a0ab61fe052aa043652d2f",
+  "epoch": 13,
+  "metric": "euclidean",
+  "decision": "accept if distance < cutoff_exclusive",
+  "validation_only": true,
+  "target_unknown_acceptance": 0.05,
+  "trials_per_size": 250,
+  "unknown_probes_per_trial": 20,
+  "seed_base": 17000,
+  "cutoffs": {
+    "1": {
+      "cutoff_exclusive": 0.866131603717804,
+      "calibration_unknown_accepted": 0.05
+    },
+    "2": {
+      "cutoff_exclusive": 0.7804614901542664,
+      "calibration_unknown_accepted": 0.05
+    },
+    "3": {
+      "cutoff_exclusive": 0.7251337170600891,
+      "calibration_unknown_accepted": 0.05
+    },
+    "4": {
+      "cutoff_exclusive": 0.6909176707267761,
+      "calibration_unknown_accepted": 0.05
+    },
+    "5": {
+      "cutoff_exclusive": 0.6754222512245178,
+      "calibration_unknown_accepted": 0.05
+    },
+    "6": {
+      "cutoff_exclusive": 0.6499711275100708,
+      "calibration_unknown_accepted": 0.05
+    },
+    "7": {
+      "cutoff_exclusive": 0.6410952806472778,
+      "calibration_unknown_accepted": 0.05
+    },
+    "8": {
+      "cutoff_exclusive": 0.6403181552886963,
+      "calibration_unknown_accepted": 0.05
+    },
+    "9": {
+      "cutoff_exclusive": 0.6137924790382385,
+      "calibration_unknown_accepted": 0.05
+    },
+    "10": {
+      "cutoff_exclusive": 0.599321186542511,
+      "calibration_unknown_accepted": 0.05
+    }
+  }
+}
