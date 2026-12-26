@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>zed · Face recognition</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffcb23'/%3E%3Cpath d='M6 7H26V12L15 20H26V25H6V20L17 12H6Z'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="pic" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="3" />
+        <circle cx="9" cy="9" r="2" />
+        <path d="m21 14-5-4L5 21" />
+      </symbol>
+      <symbol id="movie" viewBox="0 0 24 24">
+        <rect x="2" y="5" width="14" height="14" rx="2.5" />
+        <path d="m16 10 6-4v12l-6-4" />
+      </symbol>
+      <symbol id="cam" viewBox="0 0 24 24">
+        <circle cx="12" cy="10" r="8" />
+        <circle cx="12" cy="10" r="3" />
+        <path d="M12 18v3m-7 0h14" />
+      </symbol>
+      <symbol id="moon" viewBox="0 0 24 24">
+        <path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z" />
+      </symbol>
+      <symbol id="sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"
+        />
+      </symbol>
+      <symbol id="question" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M9.3 9a2.8 2.8 0 1 1 4.4 2.5Q12 12.5 12 14m0 3h.01" />
+      </symbol>
+      <symbol id="plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M4 12h16m-6-6 6 6-6 6" />
+      </symbol>
+      <symbol id="up" viewBox="0 0 24 24">
+        <path
+          d="M12 15V3M7 8l5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"
+        />
+      </symbol>
+      <symbol id="add" viewBox="0 0 24 24">
+        <circle cx="9" cy="7" r="4" />
+        <path d="M2 21v-2q0-5 7-5t7 5v2m0-12h6m-3-3v6" />
+      </symbol>
+      <symbol id="users" viewBox="0 0 24 24">
+        <circle cx="9" cy="7" r="4" />
+        <path d="M2 21v-2q0-5 7-5t7 5v2M16 3q6 4 0 8m2 4q4 1 4 6" />
+      </symbol>
+      <symbol id="expand" viewBox="0 0 24 24">
+        <path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6" />
+      </symbol>
+      <symbol id="lock" viewBox="0 0 24 24">
+        <rect x="5" y="10" width="14" height="11" rx="2" />
+        <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v1" />
+      </symbol>
+      <symbol id="pulse" viewBox="0 0 24 24">
+        <path d="M2 12h5l3-8 4 16 3-8h5" />
+      </symbol>
+      <symbol id="dist" viewBox="0 0 24 24">
+        <path d="M3 6v12M21 6v12M6 12h12M9 9l-3 3 3 3m6-6 3 3-3 3" />
+      </symbol>
+    </svg>
+    <header>
+      <div class="wrap head">
+        <h1>
+          <svg class="mark" viewBox="0 0 44 36" aria-hidden="true">
+            <path fill="#ffca1a" d="M5 3h34v4h4v22h-4v4H5v-4H1V7h4z" />
+            <path fill="#171819" d="M9 10h26v3h2v11h-2v2H9v-2H7V13h2Z" />
+            <path fill="#ffdc58" d="M13 14h5v8h-5zm13 0h5v8h-5z" /></svg
+          >zed
+        </h1>
+        <div class="headtools">
+          <span id="health" role="status">Connecting</span
+          ><span id="device" hidden></span
+          ><button
+            id="theme"
+            class="icon"
+            aria-label="Use dark mode"
+            title="Use dark mode"
+          >
+            <svg><use href="#moon" /></svg></button
+          ><button
+            id="guide"
+            title="Quick guide"
+            class="icon"
+            aria-label="Quick guide"
+          >
+            <svg><use href="#question" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="grid">
+        <section id="workspace" aria-label="Face recognition">
+          <div class="row toolbar">
+            <nav aria-label="Input type">
+              <button data-mode="image" aria-pressed="true">
+                <svg><use href="#pic" /></svg>Image
+              </button>
+              <button data-mode="video" aria-pressed="false">
+                <svg><use href="#movie" /></svg>Video
+              </button>
+              <button data-mode="webcam" aria-pressed="false">
+                <svg><use href="#cam" /></svg>Webcam
+              </button>
+            </nav>
+            <button
+              class="icon"
+              id="full"
+              aria-label="Toggle full screen"
+              title="Full screen"
+            >
+              <svg><use href="#expand" /></svg>
+            </button>
+          </div>
+          <div class="stage">
+            <div id="intro">
+              <div class="display">
+                <span id="standby">Standby</span><span class="ticks"></span>
+              </div>
+              <div class="robot" aria-hidden="true">
+                <svg
+                  viewBox="0 0 152 122"
+                  fill="none"
+                  shape-rendering="crispEdges"
+                >
+                  <defs>
+                    <pattern
+                      id="grille"
+                      width="4"
+                      height="4"
+                      patternUnits="userSpaceOnUse"
+                    >
+                      <path fill="#2b3536" d="M0 0h4v1H0z" />
+                    </pattern>
+                  </defs>
+                  <path fill="#996416" d="M74 10h5v18h-5z" />
+                  <path fill="#ffe270" d="M74 10h2v18h-2z" />
+                  <path fill="#ffb400" d="M71 1h10v3h3v9h-3v3H71v-3h-3V4h3Z" />
+                  <path fill="#fff4aa" d="M71 4h6v4h-6Z" />
+                  <path fill="#805213" d="M52 25h48v10H52z" />
+                  <path fill="#ffbd16" d="M55 22h42v6H55z" />
+                  <path
+                    fill="#f7ac13"
+                    d="M5 51h20v32H5v-5H1V56h4zm142 0h-20v32h20v-5h4V56h-4z"
+                  />
+                  <path fill="#ffe68c" d="M5 51h10v4H5zm132 0h10v4h-10z" />
+                  <path fill="#b86a0a" d="M5 77h10v6H5zm132 0h10v6h-10z" />
+                  <path fill="#51370d" d="M13 45h12v44H13zm114 0h12v44h-12z" />
+                  <path
+                    fill="#b8750e"
+                    d="M31 29h90v5h7v6h6v53h-6v7h-7v6H31v-6h-7v-7h-6V40h6v-6h7z"
+                  />
+                  <path
+                    fill="#ffc51a"
+                    d="M31 29h90v5h7v6h6v46h-6v7h-7v6H31v-6h-7v-7h-6V40h6v-6h7z"
+                  />
+                  <path
+                    fill="#ffe582"
+                    d="M31 29h90v5H31zM24 34h7v6h-7zm-6 6h6v39h-6z"
+                  />
+                  <path
+                    fill="#e99a08"
+                    d="M121 34h7v6h-7zm7 6h6v46h-6zm-7 46h7v7h-7zm-10 7h10v6h-10z"
+                  />
+                  <path
+                    fill="#ffeb8a"
+                    d="M38 41h76v5h6v5h3v29h-3v6h-6v5H38v-5h-6v-6h-3V51h3v-5h6z"
+                  />
+                  <path
+                    fill="#282c2b"
+                    d="M38 39h76v5h6v5h3v29h-3v6h-6v4H38v-4h-6v-6h-3V49h3v-5h6z"
+                  />
+                  <path
+                    fill="#10191a"
+                    d="M40 44h72v5h6v28h-6v6H40v-6h-6V49h6z"
+                  />
+                  <path fill="url(#grille)" d="M40 46h72v35H40z" />
+                  <path fill="#435051" d="M40 44h24v3H40zm-4 4h5v5h-5z" />
+                  <g class="eyes" fill="#ffdf61">
+                    <path
+                      d="M50 56h4v-3h7v3h3v14h-3v3h-7v-3h-4zm38 0h4v-3h7v3h3v14h-3v3h-7v-3h-4z"
+                    />
+                    <path fill="#fff7bd" d="M54 56h4v5h-4zm38 0h4v5h-4z" />
+                  </g>
+                  <path
+                    fill="#59390a"
+                    d="M92 93h3v4h-3zm6 0h3v4h-3zm6 0h3v4h-3z"
+                  />
+                  <path fill="#ffe287" d="M34 93h14v3H34z" />
+                </svg>
+              </div>
+              <h2 id="empty">Drop an image here</h2>
+              <p id="formats">JPG or PNG · Up to 10 MB</p>
+            </div>
+            <canvas
+              id="view"
+              aria-label="Preview with face detections"
+            ></canvas>
+            <div id="actions">
+              <input
+                type="file"
+                hidden
+                id="media"
+                accept="image/jpeg,image/png"
+              /><button class="accent" id="pick">
+                <svg><use href="#up" /></svg
+                ><span id="picktext">Choose image</span>
+              </button>
+              <button class="accent" id="camera" hidden>Start camera</button>
+            </div>
+          </div>
+          <video hidden muted playsinline id="player"></video>
+          <div id="controls">
+            <div id="again"></div>
+            <span id="filename"></span
+            ><label id="interval" hidden
+              >Every
+              <select id="stride" aria-label="Inference interval">
+                <option>2</option>
+                <option selected>3</option>
+                <option>4</option>
+              </select>
+              frames</label
+            >
+          </div>
+          <div class="playback">
+            <button id="play" hidden>Play</button
+            ><input
+              type="range"
+              id="seek"
+              hidden
+              min="0"
+              value="0"
+              step=".01"
+              aria-label="Video position"
+            />
+          </div>
+          <div id="metrics">
+            <div>
+              <small
+                ><svg><use href="#expand" /></svg>Result</small
+              ><strong id="status" role="status">Ready</strong>
+            </div>
+            <div>
+              <small
+                ><svg><use href="#dist" /></svg>Distance</small
+              ><strong id="distance">—</strong>
+            </div>
+            <div>
+              <small
+                ><svg><use href="#users" /></svg>Faces</small
+              ><strong id="total">—</strong>
+            </div>
+            <div>
+              <small
+                ><svg><use href="#pulse" /></svg
+                ><span id="speedlabel">Latency</span></small
+              ><strong id="perf">—</strong>
+            </div>
+          </div>
+          <div id="details"></div>
+        </section>
+        <aside>
+          <nav aria-label="People">
+            <button id="enroltab" aria-pressed="true">
+              <svg><use href="#add" /></svg>Enrol</button
+            ><button id="gallerytab" aria-pressed="false">
+              <svg><use href="#users" /></svg>Gallery <span id="count">0</span>
+            </button>
+          </nav>
+          <div id="enrolpane">
+            <h2>Enrol a person</h2>
+            <p>Use three clear photos of the same person.</p>
+            <form id="form">
+              <label for="name">Display name</label
+              ><input
+                id="name"
+                required
+                maxlength="60"
+                placeholder="Enter a name"
+                autocomplete="off"
+              />
+              <div class="row">
+                <b>Reference photos</b><span id="amount">0 / 3</span>
+              </div>
+              <div id="slots"></div>
+              <input
+                type="file"
+                id="photos"
+                accept="image/jpeg,image/png"
+                multiple
+                hidden
+              />
+              <div class="methods">
+                <button type="button" id="browse">
+                  <svg><use href="#up" /></svg>Add photos
+                </button>
+                <button type="button" id="usecam">
+                  <svg><use href="#cam" /></svg>Camera
+                </button>
+              </div>
+              <div id="snapline" hidden>
+                <button type="button" id="snap">Capture 0 / 3</button
+                ><button type="button" id="undo">Undo last</button>
+                <p id="hint"></p>
+              </div>
+              <div class="submit">
+                <button class="accent" id="save">
+                  Enrol person<svg><use href="#arrow" /></svg></button
+                ><button type="button" id="retake" hidden>Reset</button>
+              </div>
+            </form>
+          </div>
+          <div id="gallerypane" hidden>
+            <h2>Local gallery</h2>
+            <p id="cut"></p>
+            <ul id="names"></ul>
+          </div>
+          <p id="msg" role="status"></p>
+          <div id="privacy">
+            <svg><use href="#lock" /></svg>Stored on this device only
+          </div>
+        </aside>
+      </div>
+      <footer>
+        <div><i></i> Model V1 <span>/</span> <span id="epoch">Local</span></div>
+        <span>Predictions can be wrong. Check each match.</span>
+      </footer>
+    </main>
+    <dialog id="help">
+      <div class="row">
+        <h2>Using zed</h2>
+        <button class="icon" id="close" aria-label="Close guide">×</button>
+      </div>
+      <p>
+        <b>Enrol</b> with permission. Choose three different photos or capture
+        three views, one face per shot. Test with a fresh image.
+      </p>
+      <p>
+        <b>Image</b> accepts JPG or PNG. For <b>Video</b>, use a short H.264
+        MP4. Wait for analysis before playback. Allow camera access for
+        <b>Webcam</b>.
+      </p>
+      <p>
+        <b>Mint</b> shows a predicted match. <b>Amber</b> means Unknown. A
+        smaller distance is a closer match. Tracked frames carry the last
+        prediction forward. This demo cannot verify identity.
+      </p>
+      <p>
+        Remove entries in Gallery when finished. Names and vectors are saved
+        locally. Photos are not kept in the gallery.
+      </p>
+      <a href="/docs" target="_blank" rel="noopener">API documentation</a>
+    </dialog>
+  </body>
+</html>
