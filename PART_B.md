@@ -1,6 +1,4 @@
-# Part B | Shared face encoder
-
-This is AI-assisted reference code. The current self-evaluation sheet still includes a declaration about AI-generated code. Confirm that the instructor's updated permission applies to submitted code and ask how to document it before signing.
+# Part B | Shared face 
 
 ## Add the files
 
